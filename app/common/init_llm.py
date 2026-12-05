@@ -81,6 +81,36 @@ def get_chat_openai(
     )
 
 
+def _as_provider_model(model: str, *, default_provider: str = "openai") -> str:
+    """若未带 provider 前缀，则补成 ``provider:model``。"""
+    if ":" in model:
+        return model
+    return f"{default_provider}:{model}"
+
+
+def get_chat_model(
+    *,
+    model: str | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    temperature: float = 0,
+    **kwargs: Any,
+):
+    """返回 ``init_chat_model`` 创建的聊天模型（默认 openai 兼容 / 百炼配置）。"""
+    from langchain.chat_models import init_chat_model
+
+    env_utils.ensure_env_loaded()
+    key, url, default_model = _require_bailian()
+    resolved = _as_provider_model(model or default_model)
+    return init_chat_model(
+        model=resolved,
+        api_key=api_key or key,
+        base_url=base_url or url,
+        temperature=temperature,
+        **kwargs,
+    )
+
+
 def resolve_bailian_model(override: str | None = None) -> str:
     env_utils.ensure_env_loaded()
     _key, _url, default_model = _require_bailian()
