@@ -95,7 +95,7 @@ python -c "from app.common.init_llm import _as_provider_model; assert _as_provid
 
 Expected: `ok`
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add app/common/init_llm.py app/common/__init__.py docs/superpowers/plans/2026-12-05-init-chat-model-wrapper.md

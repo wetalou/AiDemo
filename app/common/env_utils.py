@@ -44,7 +44,7 @@ ensure_env_loaded()
 
 # ---- 百炼 / 通用 OpenAI 兼容（DATA_* 优先）----
 API_KEY = _first("DATA_API_KEY", "ALI_BAILIAN_API_KEY")
-BASE_URL = _first("DATA_BASE_URL", "ALI_BAILIAN_API_BASE")
+BASE_URL = _first("DATA_API_BASE", "ALI_BAILIAN_API_BASE")
 MODEL = _first("DATA_MODEL", "ALI_BAILIAN_MODEL")
 
 # ---- DashScope ----
@@ -56,7 +56,7 @@ ALI_BAILIAN_API_KEY = _first("ALI_BAILIAN_API_KEY")
 ALI_BAILIAN_API_BASE = _first("ALI_BAILIAN_API_BASE")
 ALI_BAILIAN_MODEL = _first("ALI_BAILIAN_MODEL")
 DATA_API_KEY = _first("DATA_API_KEY")
-DATA_BASE_URL = _first("DATA_BASE_URL")
+DATA_API_BASE = _first("DATA_API_BASE")
 DATA_MODEL = _first("DATA_MODEL")
 
 
@@ -66,7 +66,7 @@ def missing_bailian_config() -> list[str]:
     if not API_KEY:
         missing.append("DATA_API_KEY 或 ALI_BAILIAN_API_KEY")
     if not BASE_URL:
-        missing.append("DATA_BASE_URL 或 ALI_BAILIAN_API_BASE")
+        missing.append("DATA_API_BASE 或 ALI_BAILIAN_API_BASE")
     if not MODEL:
         missing.append("DATA_MODEL 或 ALI_BAILIAN_MODEL")
     return missing
